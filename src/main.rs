@@ -1,4 +1,4 @@
-//! keelscan: send captures of your signed-in app to Keelscan from CI.
+//! leakgrade: send captures of your signed-in app to Leakgrade from CI.
 
 mod api;
 mod args;
@@ -12,7 +12,7 @@ use std::time::{Duration, Instant};
 
 use args::{Command, Upload};
 
-/// The limit Keelscan applies to one upload, both files together.
+/// The limit Leakgrade applies to one upload, both files together.
 const MAX_BYTES: u64 = 25 * 1024 * 1024;
 
 fn main() -> ExitCode {
@@ -23,18 +23,18 @@ fn main() -> ExitCode {
             ExitCode::SUCCESS
         }
         Ok(Command::Version) => {
-            println!("keelscan {}", env!("CARGO_PKG_VERSION"));
+            println!("leakgrade {}", env!("CARGO_PKG_VERSION"));
             ExitCode::SUCCESS
         }
         Ok(Command::Upload(up)) => match upload(&up) {
             Ok(code) => code,
             Err(msg) => {
-                eprintln!("keelscan: {msg}");
+                eprintln!("leakgrade: {msg}");
                 ExitCode::from(2)
             }
         },
         Err(msg) => {
-            eprintln!("keelscan: {msg}\n\n{}", args::USAGE);
+            eprintln!("leakgrade: {msg}\n\n{}", args::USAGE);
             ExitCode::from(2)
         }
     }
@@ -57,13 +57,13 @@ fn read_capture(path: &Path) -> Result<Vec<u8>, String> {
 }
 
 fn upload(up: &Upload) -> Result<ExitCode, String> {
-    let token = std::env::var("KEELSCAN_TOKEN")
+    let token = std::env::var("LEAKGRADE_TOKEN")
         .ok()
         .map(|t| t.trim().to_string())
         .filter(|t| !t.is_empty())
-        .ok_or("Set KEELSCAN_TOKEN to an API token from your Keelscan account page.")?;
+        .ok_or("Set LEAKGRADE_TOKEN to an API token from your Leakgrade account page.")?;
     let api = api::Api::new(
-        api::base_url(std::env::var("KEELSCAN_API_URL").ok())?,
+        api::base_url(std::env::var("LEAKGRADE_API_URL").ok())?,
         token,
     );
 
@@ -103,12 +103,12 @@ fn upload(up: &Upload) -> Result<ExitCode, String> {
     if up.delete {
         for f in &up.files {
             if let Err(e) = fs::remove_file(f) {
-                eprintln!("keelscan: could not delete {}: {e}", f.display());
+                eprintln!("leakgrade: could not delete {}: {e}", f.display());
             }
         }
     }
     let (id, report) = sent?;
-    println!("Keelscan: capture sent. Report: {report}");
+    println!("Leakgrade: capture sent. Report: {report}");
     github_output(&[("scan-id", &id), ("report", &report)]);
     if !up.wait {
         return Ok(ExitCode::SUCCESS);
@@ -120,7 +120,7 @@ fn upload(up: &Upload) -> Result<ExitCode, String> {
         match json["status"].as_str() {
             Some("done") => {
                 break serde_json::from_value(json)
-                    .map_err(|_| "Keelscan's answer about the scan could not be read.")?
+                    .map_err(|_| "Leakgrade's answer about the scan could not be read.")?
             }
             Some("error") => {
                 let why = json["error"].as_str().unwrap_or("no detail");
@@ -156,7 +156,7 @@ fn append(var: &str, text: &str) {
         .open(path)
         .and_then(|mut f| f.write_all(text.as_bytes()));
     if let Err(e) = written {
-        eprintln!("keelscan: could not write {var}: {e}");
+        eprintln!("leakgrade: could not write {var}: {e}");
     }
 }
 

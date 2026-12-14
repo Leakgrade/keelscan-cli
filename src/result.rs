@@ -74,7 +74,7 @@ impl Scan {
 
     pub fn text(&self, fail_on: FailOn) -> String {
         let mut out = format!(
-            "Keelscan: grade {} for {}, {} finding{}.\n",
+            "Leakgrade: grade {} for {}, {} finding{}.\n",
             or_q(&self.grade),
             self.app,
             self.total,
@@ -106,11 +106,11 @@ impl Scan {
         out
     }
 
-    /// Markdown for $GITHUB_STEP_SUMMARY. Titles come from Keelscan's own
+    /// Markdown for $GITHUB_STEP_SUMMARY. Titles come from Leakgrade's own
     /// rules; `|` and newlines are escaped so a table row stays one row.
     pub fn markdown(&self, fail_on: FailOn) -> String {
         let mut out = format!(
-            "### Keelscan capture scan: grade {}\n\n{}, {} finding{}. [Open the report]({})\n\n",
+            "### Leakgrade capture scan: grade {}\n\n{}, {} finding{}. [Open the report]({})\n\n",
             or_q(&self.grade),
             md(&self.app),
             self.total,
@@ -174,7 +174,7 @@ mod tests {
 
     fn scan(compared: bool) -> Scan {
         serde_json::from_value(serde_json::json!({
-            "status": "done", "report": "https://keelscan.com/scan/x", "app": "crapi.example.com",
+            "status": "done", "report": "https://leakgrade.dev/scan/x", "app": "crapi.example.com",
             "grade": "D", "total": 3, "compared": compared,
             "findings": [
                 {"rule_id": "capture.cross_account", "severity": "high", "title": "One account reached another account's data", "host": "h", "new": true, "set_aside": false},

@@ -48,10 +48,10 @@ pub enum Command {
 }
 
 pub const USAGE: &str = "\
-Send captures of your signed-in app to Keelscan.
+Send captures of your signed-in app to Leakgrade.
 
 Usage:
-  keelscan upload <capture.har> [<second-account.har>] --app <host> [options]
+  leakgrade upload <capture.har> [<second-account.har>] --app <host> [options]
 
 Options:
   --app <host>          Your app's address, for example app.example.com
@@ -63,8 +63,8 @@ Options:
   --delete              Delete the capture files after the upload
   --timeout <seconds>   How long --wait waits (default 600)
 
-The API token is read from KEELSCAN_TOKEN, never from an argument.
-Make one on your Keelscan account page.
+The API token is read from LEAKGRADE_TOKEN, never from an argument.
+Make one on your Leakgrade account page.
 
 Exit codes: 0 done, 1 --fail-on matched, 2 error.
 ";
@@ -115,7 +115,9 @@ pub fn parse(args: &[String]) -> Result<Command, String> {
                     .filter(|n| (10..=3600).contains(n))
                     .ok_or("--timeout is a number of seconds from 10 to 3600")?;
             }
-            "--token" => return Err("Pass the token in KEELSCAN_TOKEN, not as an argument.".into()),
+            "--token" => {
+                return Err("Pass the token in LEAKGRADE_TOKEN, not as an argument.".into())
+            }
             flag if flag.starts_with("--") => return Err(format!("Unknown option: {flag}")),
             file => up.files.push(PathBuf::from(file)),
         }

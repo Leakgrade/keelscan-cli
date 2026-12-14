@@ -1,15 +1,15 @@
 [package]
-name = "keelscan-cli"
-description = "Send captures of your signed-in app to Keelscan from CI"
-version = "1.0.2"
+name = "leakgrade-cli"
+description = "Send captures of your signed-in app to Leakgrade from CI"
+version = "2.0.0"
 edition = "2021"
 rust-version = "1.89"
 license = "AGPL-3.0-only"
-repository = "https://github.com/Leakgrade/keelscan-cli"
+repository = "https://github.com/Leakgrade/leakgrade-cli"
 publish = false
 
 [[bin]]
-name = "keelscan"
+name = "leakgrade"
 path = "src/main.rs"
 
 # HTTPS through rustls with the ring provider and the Mozilla roots compiled

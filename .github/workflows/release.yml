@@ -11,10 +11,10 @@ jobs:
     strategy:
       matrix:
         include:
-          - { os: ubuntu-24.04, target: x86_64-unknown-linux-musl, asset: keelscan-linux-x64 }
-          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-musl, asset: keelscan-linux-arm64 }
-          - { os: macos-15, target: x86_64-apple-darwin, asset: keelscan-macos-x64 }
-          - { os: macos-15, target: aarch64-apple-darwin, asset: keelscan-macos-arm64 }
+          - { os: ubuntu-24.04, target: x86_64-unknown-linux-musl, asset: leakgrade-linux-x64 }
+          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-musl, asset: leakgrade-linux-arm64 }
+          - { os: macos-15, target: x86_64-apple-darwin, asset: leakgrade-macos-x64 }
+          - { os: macos-15, target: aarch64-apple-darwin, asset: leakgrade-macos-arm64 }
     runs-on: ${{ matrix.os }}
     permissions:
       contents: read
@@ -28,7 +28,7 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -yq musl-tools
       - run: rustup toolchain install && rustup target add ${{ matrix.target }}
       - run: cargo build --locked --release --target ${{ matrix.target }}
-      - run: cp target/${{ matrix.target }}/release/keelscan ${{ matrix.asset }}
+      - run: cp target/${{ matrix.target }}/release/leakgrade ${{ matrix.asset }}
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: ${{ matrix.asset }}
@@ -51,7 +51,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cd dist
-          sha256sum keelscan-* > SHA256SUMS
+          sha256sum leakgrade-* > SHA256SUMS
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
-            --title "$GITHUB_REF_NAME" --notes "Binaries for the keelscan command-line tool and the GitHub Action. Checksums in SHA256SUMS; build provenance is attested." \
-            keelscan-* SHA256SUMS
+            --title "$GITHUB_REF_NAME" --notes "Binaries for the leakgrade command-line tool and the GitHub Action. Checksums in SHA256SUMS; build provenance is attested." \
+            leakgrade-* SHA256SUMS

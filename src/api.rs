@@ -1,12 +1,12 @@
-//! The two Keelscan API calls: upload a capture, read the scan.
+//! The two Leakgrade API calls: upload a capture, read the scan.
 
 use std::sync::Arc;
 use std::time::Duration;
 
 use ureq::tls::{RootCerts, TlsConfig, TlsProvider};
 
-pub const DEFAULT_API: &str = "https://keelscan.com";
-const USER_AGENT: &str = concat!("keelscan-cli/", env!("CARGO_PKG_VERSION"));
+pub const DEFAULT_API: &str = "https://leakgrade.dev";
+const USER_AGENT: &str = concat!("leakgrade-cli/", env!("CARGO_PKG_VERSION"));
 const MAX_ANSWER_BYTES: u64 = 4 * 1024 * 1024;
 
 /// `ring` lacks post-quantum key exchange, which is why rustls marks it
@@ -22,7 +22,7 @@ pub struct Api {
     token: String,
 }
 
-/// The API's base address: keelscan.com, or KEELSCAN_API_URL for a test
+/// The API's base address: leakgrade.dev, or LEAKGRADE_API_URL for a test
 /// server. Plain http is allowed only for this machine.
 pub fn base_url(env: Option<String>) -> Result<String, String> {
     let base = env.unwrap_or_else(|| DEFAULT_API.to_string());
@@ -34,7 +34,7 @@ pub fn base_url(env: Option<String>) -> Result<String, String> {
     if base.starts_with("https://") || local {
         Ok(base)
     } else {
-        Err("KEELSCAN_API_URL must start with https://".into())
+        Err("LEAKGRADE_API_URL must start with https://".into())
     }
 }
 
@@ -64,9 +64,9 @@ impl Api {
             .with_config()
             .limit(MAX_ANSWER_BYTES)
             .read_to_string()
-            .map_err(|_| format!("Keelscan answered {status} with an unreadable body."))?;
+            .map_err(|_| format!("Leakgrade answered {status} with an unreadable body."))?;
         let json: serde_json::Value = serde_json::from_str(&text)
-            .map_err(|_| format!("Keelscan answered {status} with something other than JSON."))?;
+            .map_err(|_| format!("Leakgrade answered {status} with something other than JSON."))?;
         if (200..300).contains(&status) {
             return Ok(json);
         }
@@ -74,7 +74,7 @@ impl Api {
             .get("error")
             .and_then(|e| e.as_str())
             .unwrap_or("no detail");
-        Err(format!("Keelscan refused the request ({status}): {msg}"))
+        Err(format!("Leakgrade refused the request ({status}): {msg}"))
     }
 
     /// POST the capture(s). Returns the scan id and the report link.
@@ -85,11 +85,11 @@ impl Api {
             .header("Authorization", &format!("Bearer {}", self.token))
             .header("Content-Type", "application/octet-stream")
             .send(body)
-            .map_err(|e| format!("Keelscan could not be reached: {e}"))?;
+            .map_err(|e| format!("Leakgrade could not be reached: {e}"))?;
         let json = Self::answer(resp)?;
         let id = json["id"]
             .as_str()
-            .ok_or("Keelscan's answer had no scan id.")?;
+            .ok_or("Leakgrade's answer had no scan id.")?;
         let report = json["report"].as_str().unwrap_or_default();
         Ok((id.to_string(), report.to_string()))
     }
@@ -103,7 +103,7 @@ impl Api {
             .timeout_global(Some(Duration::from_secs(30)))
             .build()
             .call()
-            .map_err(|e| format!("Keelscan could not be reached: {e}"))?;
+            .map_err(|e| format!("Leakgrade could not be reached: {e}"))?;
         Self::answer(resp)
     }
 }
@@ -128,12 +128,12 @@ mod tests {
 
     #[test]
     fn base_url_is_https_or_this_machine() {
-        assert_eq!(base_url(None).unwrap(), "https://keelscan.com");
+        assert_eq!(base_url(None).unwrap(), "https://leakgrade.dev");
         assert_eq!(
             base_url(Some("http://localhost:3000/".into())).unwrap(),
             "http://localhost:3000"
         );
-        assert!(base_url(Some("http://keelscan.com".into())).is_err());
+        assert!(base_url(Some("http://leakgrade.dev".into())).is_err());
         assert!(base_url(Some("http://localhost.evil.test".into())).is_err());
         assert!(base_url(Some("http://127.0.0.1.evil.test/".into())).is_err());
         assert!(base_url(Some("http://127.0.0.1:3000".into())).is_ok());

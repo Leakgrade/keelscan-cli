@@ -18,4 +18,4 @@ jobs:
       - name: action.yml names the version in Cargo.toml
         run: |
           v=$(sed -n 's/^version = "\(.*\)"/\1/p' Cargo.toml | head -1)
-          grep -q "KEELSCAN_CLI_VERSION: \"$v\"" action.yml
+          grep -q "LEAKGRADE_CLI_VERSION: \"$v\"" action.yml

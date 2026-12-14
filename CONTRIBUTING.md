@@ -1,12 +1,12 @@
-# Contributing to keelscan-cli
+# Contributing to leakgrade-cli
 
 Bug reports and suggestions are welcome as issues. Before sending a pull
-request from outside the Keelscan organization, open an issue first, so the
+request from outside the Leakgrade organization, open an issue first, so the
 change is agreed before you write it.
 
 **This repository is public.** Never paste an API token, a capture file (a HAR
 holds signed-in sessions) or a report link in an issue, a pull request or a
-commit. Security problems go by email to support@keelscan.com, not in an issue.
+commit. Security problems go by email to support@leakgrade.dev, not in an issue.
 
 ## The flow
 
@@ -20,7 +20,7 @@ issue ─► branch + PR "Closes #N" ─► review ─► merge ─► release (
 3. **Open a pull request** whose description starts `Closes #<issue-number>`.
 4. **The maintainer merges.** No push to `main`.
 5. **A release is a separate step**: the version in `Cargo.toml` and
-   `KEELSCAN_CLI_VERSION` in `action.yml` change together (CI checks that they
+   `LEAKGRADE_CLI_VERSION` in `action.yml` change together (CI checks that they
    agree), then the maintainer tags it.
 
 ## The parts of this guide
@@ -29,7 +29,7 @@ issue ─► branch + PR "Closes #N" ─► review ─► merge ─► release (
 |---|---|
 | This file | The flow, the pull request rules, the checks |
 | [docs/contributing/code.md](docs/contributing/code.md) | How code is shaped: small modules, no large files, how objects are made |
-| [docs/contributing/labels.md](docs/contributing/labels.md) | Ticket labels, the same in every Keelscan repository |
+| [docs/contributing/labels.md](docs/contributing/labels.md) | Ticket labels, the same in every Leakgrade repository |
 | `.github/ISSUE_TEMPLATE/`, `.github/pull_request_template.md` | The issue forms and what every pull request says |
 
 ## Pull request rules

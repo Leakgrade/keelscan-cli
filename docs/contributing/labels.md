@@ -1,6 +1,6 @@
 # Ticket labels
 
-The same label set is used in every Keelscan repository, so a ticket reads the
+The same label set is used in every Leakgrade repository, so a ticket reads the
 same way wherever it is. A ticket gets **one type**, and where it helps one
 priority, one size and one or more areas.
 
@@ -46,7 +46,7 @@ not a status, so a blocked ticket keeps the status it had.
 
 | Label | Part |
 |---|---|
-| `area:cli` | the `keelscan` command |
+| `area:cli` | the `leakgrade` command |
 | `area:action` | `action.yml` |
 | `area:release` | the release workflow, checksums, provenance |
 | `area:docs` | docs and contribution rules |
@@ -60,6 +60,6 @@ link to the ticket it repeats.
 ## Adding a label
 
 Add it to this file in the same pull request that first needs it, and create
-it with `gh label create <name> -R Leakgrade/keelscan-cli --color <hex> --description "<text>"`.
+it with `gh label create <name> -R Leakgrade/leakgrade-cli --color <hex> --description "<text>"`.
 A type, priority, size or state label is added to every repository, so the set
 stays the same.

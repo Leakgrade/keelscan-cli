@@ -1,10 +1,10 @@
-# keelscan-cli
+# leakgrade-cli
 
-Send captures of your signed-in app to [Keelscan](https://keelscan.com) from CI, and fail the build when a run adds a finding you care about.
+Send captures of your signed-in app to [Leakgrade](https://leakgrade.dev) from CI, and fail the build when a run adds a finding you care about.
 
-Your end-to-end tests already sign in to your app. Record what they do as a HAR file, one per test account, and Keelscan checks the signed-in part of your app on every run: secrets in the traffic, session tokens, cookie flags, the sign-in flow and, with two accounts, whether one account can reach the other's data.
+Your end-to-end tests already sign in to your app. Record what they do as a HAR file, one per test account, and Leakgrade checks the signed-in part of your app on every run: secrets in the traffic, session tokens, cookie flags, the sign-in flow and, with two accounts, whether one account can reach the other's data.
 
-You need a Keelscan plan with session scans (Solo and up) and an API token from your [account page](https://keelscan.com/account). Full guide: [Send captures from CI](https://keelscan.com/docs/captures-from-ci).
+You need a Leakgrade plan with session scans (Solo and up) and an API token from your [account page](https://leakgrade.dev/account). Full guide: [Send captures from CI](https://leakgrade.dev/docs/captures-from-ci).
 
 ## GitHub Action
 
@@ -12,9 +12,9 @@ You need a Keelscan plan with session scans (Solo and up) and an API token from 
 - name: End-to-end tests (record captures/a.har and captures/b.har)
   run: npx playwright test
 
-- uses: Leakgrade/keelscan-cli@v1
+- uses: Leakgrade/leakgrade-cli@v2
   with:
-    token: ${{ secrets.KEELSCAN_TOKEN }}
+    token: ${{ secrets.LEAKGRADE_TOKEN }}
     app: app.example.com
     captures: captures/a.har captures/b.har
     names: Alice,Bob
@@ -34,17 +34,17 @@ You need a Keelscan plan with session scans (Solo and up) and an API token from 
 
 Outputs: `scan-id`, `report`, `grade`.
 
-This repository moved from the `Keelscan` org to `Leakgrade`. If your workflow says `uses: Keelscan/keelscan-cli@v1`, change it to `Leakgrade/keelscan-cli@v1`. The old name works for now through a GitHub redirect, but the redirect ends if someone else registers that name.
+This tool was called Keelscan (`Keelscan/keelscan-cli`, binary `keelscan`, `KEELSCAN_TOKEN`). From 2.0.0 it is Leakgrade: write `uses: Leakgrade/leakgrade-cli@v2` and rename your secret to `LEAKGRADE_TOKEN`. Version 1 is not updated.
 
 The action downloads the release binary for the runner (Linux and macOS, x64 and arm64), checks it against the release's `SHA256SUMS` and verifies its build provenance with `gh attestation verify` before running it.
 
 ## Command line
 
-Download a binary from [Releases](https://github.com/Leakgrade/keelscan-cli/releases), or build it with `cargo build --release`.
+Download a binary from [Releases](https://github.com/Leakgrade/leakgrade-cli/releases), or build it with `cargo build --release`.
 
 ```sh
-export KEELSCAN_TOKEN=...   # from a CI secret; never passed as an argument
-keelscan upload captures/a.har captures/b.har --app app.example.com \
+export LEAKGRADE_TOKEN=...   # from a CI secret; never passed as an argument
+leakgrade upload captures/a.har captures/b.har --app app.example.com \
   --names Alice,Bob --wait --fail-on cross-account --delete
 ```
 
@@ -54,7 +54,7 @@ Exit codes: `0` done, `1` the scan added a finding that matches `--fail-on`, `2`
 
 ## What is sent
 
-Only the capture files you name, to `https://keelscan.com/api/v1/captures`, with your token. Keelscan keeps them in memory while it scans them and then deletes them; the report keeps the findings with secret values masked. A HAR holds your test accounts' sessions: use test accounts only, and do not keep captures as build artifacts.
+Only the capture files you name, to `https://leakgrade.dev/api/v1/captures`, with your token. Leakgrade keeps them in memory while it scans them and then deletes them; the report keeps the findings with secret values masked. A HAR holds your test accounts' sessions: use test accounts only, and do not keep captures as build artifacts.
 
 ## License
 

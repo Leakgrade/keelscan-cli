@@ -1,13 +1,13 @@
-name: Keelscan capture scan
-description: Send captures of your signed-in app from your end-to-end tests to Keelscan, and fail the build on new findings.
-author: Keelscan
+name: Leakgrade capture scan
+description: Send captures of your signed-in app from your end-to-end tests to Leakgrade, and fail the build on new findings.
+author: Leakgrade
 branding:
   icon: shield
   color: blue
 
 inputs:
   token:
-    description: A Keelscan API token (Account page, API tokens). Pass it from a secret.
+    description: A Leakgrade API token (Account page, API tokens). Pass it from a secret.
     required: true
   app:
     description: Your app's address, for example app.example.com.
@@ -50,46 +50,46 @@ outputs:
 runs:
   using: composite
   steps:
-    - name: Download keelscan
+    - name: Download leakgrade
       shell: bash
       env:
         # The release this copy of the action was published with. Changed
         # only in a release pull request, with Cargo.toml's version.
-        KEELSCAN_CLI_VERSION: "1.0.2"
+        LEAKGRADE_CLI_VERSION: "2.0.0"
         GH_TOKEN: ${{ github.token }}
       run: |
         set -euo pipefail
         case "${RUNNER_OS}-${RUNNER_ARCH}" in
-          Linux-X64) asset=keelscan-linux-x64 ;;
-          Linux-ARM64) asset=keelscan-linux-arm64 ;;
-          macOS-X64) asset=keelscan-macos-x64 ;;
-          macOS-ARM64) asset=keelscan-macos-arm64 ;;
-          *) echo "::error::keelscan has no build for ${RUNNER_OS} ${RUNNER_ARCH}"; exit 2 ;;
+          Linux-X64) asset=leakgrade-linux-x64 ;;
+          Linux-ARM64) asset=leakgrade-linux-arm64 ;;
+          macOS-X64) asset=leakgrade-macos-x64 ;;
+          macOS-ARM64) asset=leakgrade-macos-arm64 ;;
+          *) echo "::error::leakgrade has no build for ${RUNNER_OS} ${RUNNER_ARCH}"; exit 2 ;;
         esac
-        dir="${RUNNER_TEMP}/keelscan-cli"
+        dir="${RUNNER_TEMP}/leakgrade-cli"
         mkdir -p "$dir"
-        base="https://github.com/Leakgrade/keelscan-cli/releases/download/v${KEELSCAN_CLI_VERSION}"
-        curl -fsSL --proto '=https' -o "$dir/keelscan" "$base/$asset"
+        base="https://github.com/Leakgrade/leakgrade-cli/releases/download/v${LEAKGRADE_CLI_VERSION}"
+        curl -fsSL --proto '=https' -o "$dir/leakgrade" "$base/$asset"
         curl -fsSL --proto '=https' -o "$dir/SHA256SUMS" "$base/SHA256SUMS"
         want=$(awk -v a="$asset" '$2 == a { print $1 }' "$dir/SHA256SUMS")
-        got=$( (command -v sha256sum >/dev/null && sha256sum "$dir/keelscan" || shasum -a 256 "$dir/keelscan") | awk '{ print $1 }')
+        got=$( (command -v sha256sum >/dev/null && sha256sum "$dir/leakgrade" || shasum -a 256 "$dir/leakgrade") | awk '{ print $1 }')
         if [ -z "$want" ] || [ "$want" != "$got" ]; then
-          echo "::error::The keelscan download does not match its checksum."; exit 2
+          echo "::error::The leakgrade download does not match its checksum."; exit 2
         fi
         # Built by this repository's release workflow, not only unchanged. The
         # repository is named in full, with its org, and not through a
-        # redirect: the org was renamed from Keelscan, and that old name could
-        # be registered by someone else.
-        gh attestation verify "$dir/keelscan" --repo Leakgrade/keelscan-cli \
-          --signer-workflow Leakgrade/keelscan-cli/.github/workflows/release.yml >/dev/null
-        chmod +x "$dir/keelscan"
+        # redirect: the org and the repository were renamed (from Keelscan),
+        # and the old names could be registered by someone else.
+        gh attestation verify "$dir/leakgrade" --repo Leakgrade/leakgrade-cli \
+          --signer-workflow Leakgrade/leakgrade-cli/.github/workflows/release.yml >/dev/null
+        chmod +x "$dir/leakgrade"
         echo "$dir" >> "$GITHUB_PATH"
 
     - name: Send the captures
       id: run
       shell: bash
       env:
-        KEELSCAN_TOKEN: ${{ inputs.token }}
+        LEAKGRADE_TOKEN: ${{ inputs.token }}
         INPUT_APP: ${{ inputs.app }}
         INPUT_CAPTURES: ${{ inputs.captures }}
         INPUT_NAMES: ${{ inputs.names }}
@@ -108,4 +108,4 @@ runs:
         if [ "$INPUT_WAIT" = "true" ]; then
           args+=(--wait --fail-on "$INPUT_FAIL_ON")
         fi
-        keelscan "${args[@]}"
+        leakgrade "${args[@]}"
