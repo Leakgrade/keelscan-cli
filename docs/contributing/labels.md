@@ -60,6 +60,6 @@ link to the ticket it repeats.
 ## Adding a label
 
 Add it to this file in the same pull request that first needs it, and create
-it with `gh label create <name> -R Keelscan/keelscan-cli --color <hex> --description "<text>"`.
+it with `gh label create <name> -R Leakgrade/keelscan-cli --color <hex> --description "<text>"`.
 A type, priority, size or state label is added to every repository, so the set
 stays the same.

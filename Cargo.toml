@@ -1,11 +1,11 @@
 [package]
 name = "keelscan-cli"
 description = "Send captures of your signed-in app to Keelscan from CI"
-version = "1.0.1"
+version = "1.0.2"
 edition = "2021"
 rust-version = "1.89"
 license = "AGPL-3.0-only"
-repository = "https://github.com/Keelscan/keelscan-cli"
+repository = "https://github.com/Leakgrade/keelscan-cli"
 publish = false
 
 [[bin]]

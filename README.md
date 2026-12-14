@@ -12,7 +12,7 @@ You need a Keelscan plan with session scans (Solo and up) and an API token from 
 - name: End-to-end tests (record captures/a.har and captures/b.har)
   run: npx playwright test
 
-- uses: Keelscan/keelscan-cli@v1
+- uses: Leakgrade/keelscan-cli@v1
   with:
     token: ${{ secrets.KEELSCAN_TOKEN }}
     app: app.example.com
@@ -34,11 +34,13 @@ You need a Keelscan plan with session scans (Solo and up) and an API token from 
 
 Outputs: `scan-id`, `report`, `grade`.
 
+This repository moved from the `Keelscan` org to `Leakgrade`. If your workflow says `uses: Keelscan/keelscan-cli@v1`, change it to `Leakgrade/keelscan-cli@v1`. The old name works for now through a GitHub redirect, but the redirect ends if someone else registers that name.
+
 The action downloads the release binary for the runner (Linux and macOS, x64 and arm64), checks it against the release's `SHA256SUMS` and verifies its build provenance with `gh attestation verify` before running it.
 
 ## Command line
 
-Download a binary from [Releases](https://github.com/Keelscan/keelscan-cli/releases), or build it with `cargo build --release`.
+Download a binary from [Releases](https://github.com/Leakgrade/keelscan-cli/releases), or build it with `cargo build --release`.
 
 ```sh
 export KEELSCAN_TOKEN=...   # from a CI secret; never passed as an argument

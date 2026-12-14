@@ -55,7 +55,7 @@ runs:
       env:
         # The release this copy of the action was published with. Changed
         # only in a release pull request, with Cargo.toml's version.
-        KEELSCAN_CLI_VERSION: "1.0.1"
+        KEELSCAN_CLI_VERSION: "1.0.2"
         GH_TOKEN: ${{ github.token }}
       run: |
         set -euo pipefail
@@ -68,7 +68,7 @@ runs:
         esac
         dir="${RUNNER_TEMP}/keelscan-cli"
         mkdir -p "$dir"
-        base="https://github.com/Keelscan/keelscan-cli/releases/download/v${KEELSCAN_CLI_VERSION}"
+        base="https://github.com/Leakgrade/keelscan-cli/releases/download/v${KEELSCAN_CLI_VERSION}"
         curl -fsSL --proto '=https' -o "$dir/keelscan" "$base/$asset"
         curl -fsSL --proto '=https' -o "$dir/SHA256SUMS" "$base/SHA256SUMS"
         want=$(awk -v a="$asset" '$2 == a { print $1 }' "$dir/SHA256SUMS")
@@ -76,8 +76,12 @@ runs:
         if [ -z "$want" ] || [ "$want" != "$got" ]; then
           echo "::error::The keelscan download does not match its checksum."; exit 2
         fi
-        # Built by this repository's release workflow, not only unchanged.
-        gh attestation verify "$dir/keelscan" --repo Keelscan/keelscan-cli >/dev/null
+        # Built by this repository's release workflow, not only unchanged. The
+        # repository is named in full, with its org, and not through a
+        # redirect: the org was renamed from Keelscan, and that old name could
+        # be registered by someone else.
+        gh attestation verify "$dir/keelscan" --repo Leakgrade/keelscan-cli \
+          --signer-workflow Leakgrade/keelscan-cli/.github/workflows/release.yml >/dev/null
         chmod +x "$dir/keelscan"
         echo "$dir" >> "$GITHUB_PATH"
 
