@@ -174,7 +174,7 @@ mod tests {
 
     fn scan(compared: bool) -> Scan {
         serde_json::from_value(serde_json::json!({
-            "status": "done", "report": "https://leakgrade.dev/scan/x", "app": "crapi.example.com",
+            "status": "done", "report": "https://leakgrade.com/scan/x", "app": "crapi.example.com",
             "grade": "D", "total": 3, "compared": compared,
             "findings": [
                 {"rule_id": "capture.cross_account", "severity": "high", "title": "One account reached another account's data", "host": "h", "new": true, "set_aside": false},

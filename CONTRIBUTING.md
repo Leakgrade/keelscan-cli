@@ -6,7 +6,7 @@ change is agreed before you write it.
 
 **This repository is public.** Never paste an API token, a capture file (a HAR
 holds signed-in sessions) or a report link in an issue, a pull request or a
-commit. Security problems go by email to support@leakgrade.dev, not in an issue.
+commit. Security problems go by email to support@leakgrade.com, not in an issue.
 
 ## The flow
 

@@ -1,10 +1,10 @@
 # leakgrade-cli
 
-Send captures of your signed-in app to [Leakgrade](https://leakgrade.dev) from CI, and fail the build when a run adds a finding you care about.
+Send captures of your signed-in app to [Leakgrade](https://leakgrade.com) from CI, and fail the build when a run adds a finding you care about.
 
 Your end-to-end tests already sign in to your app. Record what they do as a HAR file, one per test account, and Leakgrade checks the signed-in part of your app on every run: secrets in the traffic, session tokens, cookie flags, the sign-in flow and, with two accounts, whether one account can reach the other's data.
 
-You need a Leakgrade plan with session scans (Solo and up) and an API token from your [account page](https://leakgrade.dev/account). Full guide: [Send captures from CI](https://leakgrade.dev/docs/captures-from-ci).
+You need a Leakgrade plan with session scans (Solo and up) and an API token from your [account page](https://leakgrade.com/account). Full guide: [Send captures from CI](https://leakgrade.com/docs/captures-from-ci).
 
 ## GitHub Action
 
@@ -54,7 +54,7 @@ Exit codes: `0` done, `1` the scan added a finding that matches `--fail-on`, `2`
 
 ## What is sent
 
-Only the capture files you name, to `https://leakgrade.dev/api/v1/captures`, with your token. Leakgrade keeps them in memory while it scans them and then deletes them; the report keeps the findings with secret values masked. A HAR holds your test accounts' sessions: use test accounts only, and do not keep captures as build artifacts.
+Only the capture files you name, to `https://leakgrade.com/api/v1/captures`, with your token. Leakgrade keeps them in memory while it scans them and then deletes them; the report keeps the findings with secret values masked. A HAR holds your test accounts' sessions: use test accounts only, and do not keep captures as build artifacts.
 
 ## License
 

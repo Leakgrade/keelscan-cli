@@ -5,7 +5,7 @@ use std::time::Duration;
 
 use ureq::tls::{RootCerts, TlsConfig, TlsProvider};
 
-pub const DEFAULT_API: &str = "https://leakgrade.dev";
+pub const DEFAULT_API: &str = "https://leakgrade.com";
 const USER_AGENT: &str = concat!("leakgrade-cli/", env!("CARGO_PKG_VERSION"));
 const MAX_ANSWER_BYTES: u64 = 4 * 1024 * 1024;
 
@@ -22,7 +22,7 @@ pub struct Api {
     token: String,
 }
 
-/// The API's base address: leakgrade.dev, or LEAKGRADE_API_URL for a test
+/// The API's base address: leakgrade.com, or LEAKGRADE_API_URL for a test
 /// server. Plain http is allowed only for this machine.
 pub fn base_url(env: Option<String>) -> Result<String, String> {
     let base = env.unwrap_or_else(|| DEFAULT_API.to_string());
@@ -128,12 +128,12 @@ mod tests {
 
     #[test]
     fn base_url_is_https_or_this_machine() {
-        assert_eq!(base_url(None).unwrap(), "https://leakgrade.dev");
+        assert_eq!(base_url(None).unwrap(), "https://leakgrade.com");
         assert_eq!(
             base_url(Some("http://localhost:3000/".into())).unwrap(),
             "http://localhost:3000"
         );
-        assert!(base_url(Some("http://leakgrade.dev".into())).is_err());
+        assert!(base_url(Some("http://leakgrade.com".into())).is_err());
         assert!(base_url(Some("http://localhost.evil.test".into())).is_err());
         assert!(base_url(Some("http://127.0.0.1.evil.test/".into())).is_err());
         assert!(base_url(Some("http://127.0.0.1:3000".into())).is_ok());
